@@ -82,7 +82,7 @@ def make_incident(rng: np.random.Generator) -> Incident:
     return Incident(f"r{rng.integers(1, 9)}-n{rng.integers(1, 30):02d}", fault, metrics, tuple(logs))
 
 
-SPLIT_SEEDS = {"sft": 1, "extra": 2, "val": 3, "test": 4}
+SPLIT_SEEDS = {"sft": 1, "extra": 2, "val": 3, "test": 4, "test2": 5}  # test2: second study, never used before
 
 
 def make_split(name: str, n: int) -> list[Incident]:

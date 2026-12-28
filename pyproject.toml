@@ -1,7 +1,7 @@
 [project]
 name = "small-llm-post-training"
-version = "0.1.0"
-description = "SFT and REINFORCE post-training of a 135M language model on CPU, with a checkable reward"
+version = "0.2.0"
+description = "SFT, REINFORCE, DPO and GRPO on a 135M language model, then vLLM and llama.cpp serving, on CPU"
 requires-python = ">=3.11"
 license = "MIT"
 authors = [{name = "Georges Parfait Djimefo Kapen"}]
@@ -15,3 +15,8 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 120
+extend-exclude = ["loadgen/build*", ".tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B905"]

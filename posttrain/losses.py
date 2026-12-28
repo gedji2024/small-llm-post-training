@@ -1,7 +1,8 @@
-"""The two training losses, written out in PyTorch. Shapes: B = answers in the batch, T = tokens."""
+"""The training losses, written out in PyTorch. Shapes: B = answers in the batch, T = tokens."""
 from __future__ import annotations
 
 import torch
+import torch.nn.functional as F
 
 
 def answer_logprobs(logits: torch.Tensor, answers: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
@@ -33,3 +34,14 @@ def reinforce_loss(seq_logp: torch.Tensor, advantage: torch.Tensor, n_samples: i
     those with advantage 0 that were left out of the batch because they add nothing.
     """
     return -(advantage.detach() * seq_logp).sum() / n_samples
+
+
+def dpo_loss(chosen: torch.Tensor, rejected: torch.Tensor, ref_chosen: torch.Tensor, ref_rejected: torch.Tensor,
+             beta: float) -> torch.Tensor:
+    """Direct Preference Optimization (Rafailov et al., 2023). Inputs: summed log-probs of whole answers, shape (B,).
+
+    The model is rewarded for raising chosen over rejected *relative to the frozen reference model*.
+    A small beta lets the model move further away from the reference.
+    """
+    margin = (chosen - ref_chosen.detach()) - (rejected - ref_rejected.detach())
+    return -F.logsigmoid(beta * margin).mean()

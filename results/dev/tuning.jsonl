@@ -1,0 +1,13 @@
+{"name": "SFT", "epochs": 3, "lr": 0.002, "batch_size": 8, "val_accuracy": 0.545, "val_valid_json": 1.0, "seconds": 351.1, "pairs": null}
+{"name": "DPO, label pairs", "lr": 0.0003, "beta": 0.1, "epochs": 1, "val_accuracy": 0.54, "val_valid_json": 1.0, "seconds": 426.6, "pairs": 347}
+{"name": "DPO, label pairs", "lr": 0.0003, "beta": 0.5, "epochs": 1, "val_accuracy": 0.6, "val_valid_json": 1.0, "seconds": 422.1, "pairs": 347}
+{"name": "DPO, label pairs", "lr": 0.001, "beta": 0.1, "epochs": 1, "val_accuracy": 0.0, "val_valid_json": 0.0, "seconds": 423.4, "pairs": 347}
+{"name": "DPO, label pairs", "lr": 0.001, "beta": 0.5, "epochs": 1, "val_accuracy": 0.0, "val_valid_json": 0.0, "seconds": 413.5, "pairs": 347}
+{"name": "DPO, reward pairs", "lr": 0.0003, "beta": 0.1, "epochs": 3, "val_accuracy": 0.415, "val_valid_json": 0.94, "seconds": 814.3, "pairs": 223}
+{"name": "DPO, reward pairs", "lr": 0.0003, "beta": 0.5, "epochs": 3, "val_accuracy": 0.64, "val_valid_json": 1.0, "seconds": 811.8, "pairs": 223}
+{"name": "DPO, reward pairs", "lr": 0.001, "beta": 0.1, "epochs": 3, "val_accuracy": 0.0, "val_valid_json": 0.0, "seconds": 807.8, "pairs": 223}
+{"name": "DPO, reward pairs", "lr": 0.001, "beta": 0.5, "epochs": 3, "val_accuracy": 0.365, "val_valid_json": 0.99, "seconds": 798.4, "pairs": 223}
+{"name": "GRPO", "lr": 0.001, "iterations": 1, "val_accuracy": 0.58, "val_valid_json": 1.0, "seconds": 1211.1, "pairs": null}
+{"name": "GRPO", "lr": 0.001, "iterations": 2, "val_accuracy": 0.6, "val_valid_json": 1.0, "seconds": 2344.2, "pairs": null}
+{"name": "GRPO", "lr": 0.0003, "iterations": 2, "val_accuracy": 0.62, "val_valid_json": 1.0, "seconds": 2327.2, "pairs": null}
+{"name": "GRPO", "lr": 0.002, "iterations": 1, "val_accuracy": 0.125, "val_valid_json": 1.0, "seconds": 1182.8, "pairs": null}

@@ -4,3 +4,8 @@ __pycache__/
 .ruff_cache/
 *.safetensors
 *.egg-info/
+.tools/
+artifacts/
+mlflow.db*
+mlruns/
+loadgen/build*/

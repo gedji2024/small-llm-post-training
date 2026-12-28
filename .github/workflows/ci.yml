@@ -7,9 +7,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12", cache: pip}
-      - run: pip install -r requirements.txt
-      - run: ruff check .
-      - run: pytest -q
-      - run: python -m posttrain.report && git diff --exit-code results
+      - uses: astral-sh/setup-uv@v6
+      - run: make test
+      - name: C++ load generator
+        run: |
+          export PATH="$PWD/.venv/bin:$PATH"
+          cmake -S loadgen -B loadgen/build -G Ninja && ninja -C loadgen/build
+          ctest --test-dir loadgen/build --output-on-failure
+          cmake -S loadgen -B loadgen/build-tsan -G Ninja -DTSAN=ON && ninja -C loadgen/build-tsan
+          ./loadgen/build-tsan/tests
+      - run: make report && git diff --exit-code results
