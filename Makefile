@@ -1,6 +1,9 @@
 # One command to reproduce: make reproduce
+# Python 3.11 or newer
+PYTHON ?= python3
+
 .venv: requirements.txt
-	python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt && touch .venv
+	$(PYTHON) -m venv .venv && .venv/bin/pip install -q -r requirements.txt && touch .venv
 
 test: .venv
 	.venv/bin/ruff check . && .venv/bin/pytest -q

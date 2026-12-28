@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from posttrain.incidents import make_split, parse, reward
+from posttrain.incidents import ROUTINE, make_split, parse, reward
 from posttrain.stats import bootstrap
 
 OUT = Path("results")
@@ -37,6 +37,15 @@ def write_report() -> None:
             m["format_leak"] = [r["format_leak"] for r in runs]
         if name in raw["training"]:
             m["training_seconds"] = [t["seconds"] for t in raw["training"][name]]
+    # Exploratory, added after seeing the test results: is the log line doing the work?
+    has_log = np.array([any(line not in ROUTINE for line in x.logs) for x in test])
+    for name in LLM:
+        ok = correct[name, "plain"]
+        metrics["systems"][name]["with_fault_log"] = round(float(ok[:, has_log].mean()), 4)
+        metrics["systems"][name]["without_fault_log"] = round(float(ok[:, ~has_log].mean()), 4)
+    used = [n for t in raw["training"]["SFT + REINFORCE"] for n in t["answers_with_gradient"]]
+    metrics["reinforce_answers_with_gradient"] = [
+        sum(used), len(raw["setup"]["seeds"]) * raw["setup"]["splits"]["extra"] * raw["setup"]["reinforce"]["copies"]]
     pairs = [("SFT + REINFORCE", "SFT"), ("SFT + more SFT", "SFT"), ("SFT + REINFORCE", "SFT + more SFT")]
     for a, b in pairs:
         metrics["differences"][f"{a} minus {b}"] = {
@@ -64,6 +73,12 @@ def write_report() -> None:
         if "arc_easy" in m:
             lines.append(f"| {name.replace(', rulebook prompt', ' model')} | {pct(m['arc_easy'])} | "
                          f"{', '.join(map(str, m['format_leak']))} |")
+    lines += ["", "| Exploratory: test accuracy, % | Fault visible in the logs | Metrics only |", "|---|---|---|"]
+    for name in LLM:
+        m = metrics["systems"][name]
+        lines.append(f"| {name} | {100 * m['with_fault_log']:.1f} | {100 * m['without_fault_log']:.1f} |")
+    used, total = metrics["reinforce_answers_with_gradient"]
+    lines += ["", f"REINFORCE answers that carried a gradient: {used} of {total} ({100 * used / total:.0f}%)."]
     (OUT / "RESULTS.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
