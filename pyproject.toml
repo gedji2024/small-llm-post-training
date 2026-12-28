@@ -1,0 +1,17 @@
+[project]
+name = "small-llm-post-training"
+version = "0.1.0"
+description = "SFT and REINFORCE post-training of a 135M language model on CPU, with a checkable reward"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Georges Parfait Djimefo Kapen"}]
+
+[tool.setuptools]
+packages = ["posttrain"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
