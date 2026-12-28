@@ -1,6 +1,6 @@
 # small-llm-post-training
 
-Can a 135M language model learn a small diagnosis task on a laptop-class CPU, and does reinforcement learning add anything after supervised fine-tuning?
+Can a 135M language model learn a small diagnosis task on 4 CPU threads, and does reinforcement learning add anything after supervised fine-tuning?
 
 Personal project, built with AI assistance. All incidents are synthetic. This is a small study, not a tool for real use.
 
@@ -49,11 +49,11 @@ Fault types and actions are adapted from my [ops-agent](https://github.com/gedji
 - **REINFORCE minus SFT:** the interval contains 0, so there is no clear difference. Only 1272 of 5760 sampled answers (22%) carried a gradient; for the others, all 4 samples had the same reward.
 - **More SFT minus SFT:** the average is higher, but the interval also contains 0.
 - **The base model fails.** With 3 examples it repeats the answer of the last one almost every time, which is chance level for ten classes.
-- **Valid JSON is not understanding.** Fine-tuning brings valid JSON to 100%, while accuracy drops to about 23% when the same incidents are worded differently.
+- **Valid JSON is not understanding.** Fine-tuning brings valid JSON to about 100%, while accuracy drops to about 23% when the same incidents are worded differently.
 
-An exploratory look, done after the test, shows where the errors are: the models read log lines well and numbers poorly.
+An exploratory look, done after the test, shows where the errors are: the models do well when a log line names the problem and poorly when they must read the numbers (this second group includes healthy servers).
 
-| Exploratory: test accuracy, % | Fault visible in the logs | Metrics only |
+| Exploratory: test accuracy, % | Fault line in the logs | No fault line |
 |---|---|---|
 | SFT | 91.6 | 33.1 |
 | SFT + REINFORCE | 87.2 | 35.1 |
@@ -70,7 +70,7 @@ An exploratory look, done after the test, shows where the errors are: the models
 
 ## Limits
 
-- The comparison of continuations is not equal in information: SFT sees labels, REINFORCE only sees rewards. It is not equal in compute either: REINFORCE took more than twice as long.
+- The comparison of continuations is not equal in information: SFT sees labels, REINFORCE only sees rewards. It is not equal in compute either: REINFORCE took more than twice as long, with half as many weight updates.
 - One tiny model, one synthetic task, three seeds, one short pass of REINFORCE. This says nothing general about reinforcement learning for larger models.
 - The rules were written with knowledge of the generator, which favours them. The rules and logistic regression read structured fields, so they do not face the wording change.
 - The base model gets a different, longer prompt than the fine-tuned models.

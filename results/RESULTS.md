@@ -25,7 +25,7 @@
 | SFT + REINFORCE | 47.8 [41.0, 54.5] | 0, 0, 0 |
 | SFT + more SFT | 50.0 [42.8, 57.0] | 0, 0, 0 |
 
-| Exploratory: test accuracy, % | Fault visible in the logs | Metrics only |
+| Exploratory: test accuracy, % | Fault line in the logs | No fault line |
 |---|---|---|
 | SFT | 91.6 | 33.1 |
 | SFT + REINFORCE | 87.2 | 35.1 |

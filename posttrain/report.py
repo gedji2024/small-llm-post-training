@@ -73,7 +73,7 @@ def write_report() -> None:
         if "arc_easy" in m:
             lines.append(f"| {name.replace(', rulebook prompt', ' model')} | {pct(m['arc_easy'])} | "
                          f"{', '.join(map(str, m['format_leak']))} |")
-    lines += ["", "| Exploratory: test accuracy, % | Fault visible in the logs | Metrics only |", "|---|---|---|"]
+    lines += ["", "| Exploratory: test accuracy, % | Fault line in the logs | No fault line |", "|---|---|---|"]
     for name in LLM:
         m = metrics["systems"][name]
         lines.append(f"| {name} | {100 * m['with_fault_log']:.1f} | {100 * m['without_fault_log']:.1f} |")
