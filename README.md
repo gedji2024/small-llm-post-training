@@ -83,12 +83,12 @@ The load comes from a tested [C++20 client](loadgen/) with a closed loop and an 
 Needs Linux on x86-64 with AVX-512, Python 3.11+, `uv`, a C++20 compiler, 8 GB of RAM and about 10 GB of disk.
 
 ```bash
-make reproduce   # install, train 3 seeds, build, serve and measure: about 7 hours on 4 cores
+make reproduce   # install, train 3 seeds, build, serve and measure: about 7 hours on 4 cores (estimate)
 make report      # only recompute the tables from the saved answers
 make tune        # settings search on validation, about 4 hours, logged in MLflow (local SQLite file)
 ```
 
-A rerun of seed 0 from a clean folder: [`rerun.txt`](results/study2/rerun.txt).
+Seed 0 and one load round were rerun from a clean folder: every trained model gave identical answers ([`rerun.txt`](results/study2/rerun.txt)).
 
 ## Licences
 

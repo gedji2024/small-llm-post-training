@@ -1,0 +1,51 @@
+Rerun from a clean clone, 2026-12-29: make reproduce SEEDS=0 REPEATS=1, 2 h 38 min. Scope: seed 0 and one load round. Same machine; model and package download caches shared with the first run.
+Comparison: python scripts/compare_rerun.py results/study2 <clean clone>/results/study2
+fixed rules: identical answers 300 of 300
+logistic regression, 400 labels: identical answers 300 of 300
+logistic regression, 880 labels: identical answers 300 of 300
+base model, rulebook prompt: identical answers 300 of 300
+seed 0, SFT: identical plain 300 of 300, shifted 300 of 300, arc_correct 200 of 200
+seed 0, SFT + REINFORCE: identical plain 300 of 300, shifted 300 of 300, arc_correct 200 of 200
+seed 0, SFT + GRPO: identical plain 300 of 300, shifted 300 of 300, arc_correct 200 of 200
+seed 0, SFT + DPO, reward pairs: identical plain 300 of 300, shifted 300 of 300, arc_correct 200 of 200
+seed 0, SFT + DPO, label pairs: identical plain 300 of 300, shifted 300 of 300, arc_correct 200 of 200
+seed 0, SFT + more SFT: identical plain 300 of 300, shifted 300 of 300, arc_correct 200 of 200
+served, vLLM, 32-bit, free: identical plain 300 of 300, shifted 300 of 300
+served, llama.cpp, F16, free: identical plain 300 of 300, shifted 300 of 300
+served, llama.cpp, Q8_0, free: identical plain 300 of 300, shifted 300 of 300
+served, llama.cpp, Q4_0, free: identical plain 300 of 300, shifted 297 of 300
+served, vLLM, 32-bit, structured: identical plain 300 of 300, shifted 300 of 300
+served, llama.cpp, Q8_0, structured: identical plain 300 of 300, shifted 300 of 300
+server | mode | clients | rate | published median requests/s, p95 ms | rerun
+vLLM, 32-bit | closed | 1 | 0.0 | 1.2, 958 | 1.2, 938
+vLLM, 32-bit | closed | 2 | 0.0 | 2.0, 1173 | 2.0, 1141
+vLLM, 32-bit | closed | 4 | 0.0 | 3.2, 1451 | 3.2, 1425
+vLLM, 32-bit | closed | 8 | 0.0 | 4.4, 2168 | 4.5, 2125
+vLLM, 32-bit | closed | 16 | 0.0 | 5.6, 3383 | 5.6, 3598
+vLLM, 32-bit | open | 32 | 2.0 | 2.0, 1253 | 2.0, 1228
+vLLM, 32-bit | open | 32 | 4.0 | 3.9, 1774 | 3.9, 1724
+vLLM, 32-bit | closed, schema | 8 | 0.0 | 4.5, 2126 | 4.4, 2166
+llama.cpp, F16 | closed | 1 | 0.0 | 2.8, 400 | 2.8, 411
+llama.cpp, F16 | closed | 2 | 0.0 | 2.8, 833 | 2.8, 861
+llama.cpp, F16 | closed | 4 | 0.0 | 2.9, 1586 | 2.9, 1642
+llama.cpp, F16 | closed | 8 | 0.0 | 3.3, 2956 | 3.2, 2950
+llama.cpp, F16 | closed | 16 | 0.0 | 4.6, 4405 | 4.5, 4386
+llama.cpp, F16 | open | 32 | 2.0 | 2.0, 429 | 2.0, 442
+llama.cpp, F16 | open | 32 | 4.0 | 3.9, 3514 | 3.9, 3779
+llama.cpp, F16 | closed, schema | 8 | 0.0 | 3.4, 2832 | 3.2, 2964
+llama.cpp, Q8_0 | closed | 1 | 0.0 | 3.1, 379 | 3.0, 398
+llama.cpp, Q8_0 | closed | 2 | 0.0 | 3.1, 770 | 2.9, 798
+llama.cpp, Q8_0 | closed | 4 | 0.0 | 3.1, 1515 | 3.0, 1581
+llama.cpp, Q8_0 | closed | 8 | 0.0 | 3.4, 2881 | 3.2, 3127
+llama.cpp, Q8_0 | closed | 16 | 0.0 | 4.0, 5201 | 4.0, 5051
+llama.cpp, Q8_0 | open | 32 | 2.0 | 2.0, 397 | 2.0, 435
+llama.cpp, Q8_0 | open | 32 | 4.0 | 3.9, 4224 | 3.9, 4526
+llama.cpp, Q8_0 | closed, schema | 8 | 0.0 | 3.5, 2787 | 3.2, 3132
+llama.cpp, Q4_0 | closed | 1 | 0.0 | 4.0, 296 | 3.8, 314
+llama.cpp, Q4_0 | closed | 2 | 0.0 | 3.9, 596 | 3.7, 630
+llama.cpp, Q4_0 | closed | 4 | 0.0 | 4.0, 1201 | 3.8, 1230
+llama.cpp, Q4_0 | closed | 8 | 0.0 | 4.2, 2351 | 4.2, 2424
+llama.cpp, Q4_0 | closed | 16 | 0.0 | 5.3, 3984 | 5.1, 4108
+llama.cpp, Q4_0 | open | 32 | 2.0 | 2.0, 322 | 2.0, 327
+llama.cpp, Q4_0 | open | 32 | 4.0 | 4.0, 1523 | 4.0, 1720
+llama.cpp, Q4_0 | closed, schema | 8 | 0.0 | 4.3, 2205 | 4.3, 2270
