@@ -1,6 +1,8 @@
 # Second study: make reproduce. First study: make study1. Python 3.11 or newer and uv are needed.
 PYTHON ?= 3.12
 export TOOLS ?= $(CURDIR)/.tools
+SEEDS ?= 0 1 2
+REPEATS ?= 3
 ADAPTER ?= artifacts/$(shell cat results/study2/served_model.txt)
 
 .venv: requirements.txt
@@ -18,8 +20,8 @@ tune: .venv  ## chooses the DPO and GRPO settings on validation data
 
 reproduce: test serving-tools  ## trains, serves and measures everything again
 	rm -f results/study2/predictions.json
-	.venv/bin/python -m posttrain.study2
-	.venv/bin/python -m posttrain.serving --adapter $(ADAPTER)
+	.venv/bin/python -m posttrain.study2 --seeds $(SEEDS)
+	.venv/bin/python -m posttrain.serving --adapter $(ADAPTER) --repeats $(REPEATS)
 	$(MAKE) report
 
 report: .venv  ## recomputes every table from the saved answers, no model needed

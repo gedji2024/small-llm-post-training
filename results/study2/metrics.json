@@ -304,5 +304,179 @@
   "largest_loss_gap": 8.493661880493164e-06,
   "weight_distance_over_distance_moved": 0.0001320714654866606,
   "same_val_answers": 1.0
+ },
+ "serving": {
+  "vLLM, 32-bit": {
+   "plain": [
+    0.7733333333333333,
+    0.7233333333333334,
+    0.82
+   ],
+   "against_f16": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "same_answer": 1.0,
+   "shifted": [
+    0.5,
+    0.44333333333333336,
+    0.5566666666666666
+   ],
+   "size_mb": 538.1
+  },
+  "llama.cpp, F16": {
+   "plain": [
+    0.7733333333333333,
+    0.7233333333333334,
+    0.82
+   ],
+   "against_f16": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "same_answer": 1.0,
+   "shifted": [
+    0.5,
+    0.44333333333333336,
+    0.5566666666666666
+   ],
+   "size_mb": 270.9
+  },
+  "llama.cpp, Q8_0": {
+   "plain": [
+    0.7733333333333333,
+    0.7233333333333334,
+    0.82
+   ],
+   "against_f16": [
+    0.0,
+    -0.013333333333333334,
+    0.013333333333333334
+   ],
+   "same_answer": 0.9733333333333334,
+   "shifted": [
+    0.5066666666666667,
+    0.45,
+    0.5633333333333334
+   ],
+   "size_mb": 144.8
+  },
+  "llama.cpp, Q4_0": {
+   "plain": [
+    0.55,
+    0.49333333333333335,
+    0.6066666666666667
+   ],
+   "against_f16": [
+    -0.22333333333333333,
+    -0.27666666666666667,
+    -0.1732500000000012
+   ],
+   "same_answer": 0.62,
+   "shifted": [
+    0.2966666666666667,
+    0.24666666666666667,
+    0.3466666666666667
+   ],
+   "size_mb": 91.7
+  },
+  "structured: base model, vLLM, free": {
+   "valid": 0.12333333333333334,
+   "coherent": 0.0,
+   "accuracy": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "structured: base model, vLLM, JSON schema": {
+   "valid": 1.0,
+   "coherent": 0.08,
+   "accuracy": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "structured: tuned, vLLM, 32-bit, free": {
+   "valid": 0.9866666666666667,
+   "coherent": 0.9733333333333334,
+   "accuracy": [
+    0.7733333333333333,
+    0.7233333333333334,
+    0.82
+   ]
+  },
+  "structured: tuned, vLLM, 32-bit, JSON schema": {
+   "valid": 1.0,
+   "coherent": 1.0,
+   "accuracy": [
+    0.7966666666666666,
+    0.75,
+    0.8433333333333334
+   ]
+  },
+  "structured: tuned, vLLM, 32-bit, shifted wording, free": {
+   "valid": 0.97,
+   "coherent": 0.9633333333333334,
+   "accuracy": [
+    0.5,
+    0.44333333333333336,
+    0.5566666666666666
+   ]
+  },
+  "structured: tuned, vLLM, 32-bit, shifted wording, JSON schema": {
+   "valid": 1.0,
+   "coherent": 1.0,
+   "accuracy": [
+    0.5233333333333333,
+    0.4666666666666667,
+    0.58
+   ]
+  },
+  "structured: tuned, llama.cpp, Q8_0, free": {
+   "valid": 0.99,
+   "coherent": 0.9766666666666667,
+   "accuracy": [
+    0.7733333333333333,
+    0.7233333333333334,
+    0.82
+   ]
+  },
+  "structured: tuned, llama.cpp, Q8_0, JSON schema": {
+   "valid": 1.0,
+   "coherent": 1.0,
+   "accuracy": [
+    0.7933333333333333,
+    0.7466666666666667,
+    0.84
+   ]
+  },
+  "structured: tuned, llama.cpp, Q8_0, shifted wording, free": {
+   "valid": 0.9766666666666667,
+   "coherent": 0.97,
+   "accuracy": [
+    0.5066666666666667,
+    0.45,
+    0.5633333333333334
+   ]
+  },
+  "structured: tuned, llama.cpp, Q8_0, shifted wording, JSON schema": {
+   "valid": 1.0,
+   "coherent": 1.0,
+   "accuracy": [
+    0.5233333333333333,
+    0.4666666666666667,
+    0.58
+   ]
+  },
+  "memory_mb": {
+   "vLLM, 32-bit": 3657,
+   "llama.cpp, F16": 688,
+   "llama.cpp, Q8_0": 568,
+   "llama.cpp, Q4_0": 577
+  }
  }
 }

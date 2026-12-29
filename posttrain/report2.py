@@ -124,6 +124,16 @@ def serving_tables(raw: dict, test: list) -> tuple[list[str], dict]:
               for n in free}
     errors = sum(r["errors"] for r in raw["load"])
     metrics["memory_mb"] = memory
+    lines += ["", "| Load summary | " + " | ".join(f"{c} client{'s' * (c > 1)}: requests/s; p50 / p95, ms"
+                                                     for c in (1, 4, 16)) + " | Memory, MB |", "|---|---|---|---|---|"]
+    for name in free:
+        cells = []
+        for c in (1, 4, 16):
+            rs = groups[name, "closed", c, 0.0]
+            speed, p50, p95 = (np.median([r[k] for r in rs]) for k in
+                               ("requests_per_s", "latency_p50_ms", "latency_p95_ms"))
+            cells.append(f"{speed:.1f}; {p50:.0f} / {p95:.0f}")
+        lines.append(f"| {name} | {' | '.join(cells)} | {memory[name]} |")
     lines += ["", "Server memory under load, MB: " + ", ".join(f"{k}: {v}" for k, v in memory.items())
               + f". Failed requests in all load runs: {errors} of {sum(r['requests'] for r in raw['load'])}."]
     lines += ["", f"Checks: answers identical through the OpenAI Python library, out of 20: "

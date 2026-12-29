@@ -145,12 +145,12 @@ def measure_answers(files: dict[str, Path], incidents: list) -> dict:
     return out
 
 
-def measure_load(files: Path) -> list[dict]:
+def measure_load(files: Path, repeats: int) -> list[dict]:
     rng = np.random.default_rng([2026, 99])  # new incidents, only for speed
     incidents = [make_incident(rng) for _ in range(N_LOAD)]
     free, structured = ([request_body(render(x, "plain"), s) for x in incidents] for s in (False, True))
     rows = []
-    for repeat in range(REPEATS):  # servers take turns, so a slow period of the machine does not hit only one
+    for repeat in range(repeats):  # servers take turns, so a slow period of the machine does not hit only one
         for name in CONFIGS:
             with server(files, name) as group:
                 loadgen(free[:32], concurrency=8)  # warm-up
@@ -170,6 +170,7 @@ def main() -> None:
     parser.add_argument("--adapter", required=True)
     parser.add_argument("--out", default="results/study2/serving.json")
     parser.add_argument("--split", default="test2", help="use val while developing")
+    parser.add_argument("--repeats", type=int, default=REPEATS, help="rounds of the load test")
     args = parser.parse_args()
     torch.set_num_threads(4)
     files = {"tuned": MODELS / Path(args.adapter).name, "base": MODELS / "base"}
@@ -180,7 +181,7 @@ def main() -> None:
     result = {"adapter": args.adapter, "split": args.split, "size_mb": {k: round(v / 1e6, 1) for k, v in size.items()},
               "answers": measure_answers(files, make_split(args.split, 300))}
     Path(args.out).write_text(json.dumps(result, indent=1))
-    result["load"] = measure_load(files["tuned"])
+    result["load"] = measure_load(files["tuned"], args.repeats)
     Path(args.out).write_text(json.dumps(result, indent=1))
 
 
