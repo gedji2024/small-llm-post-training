@@ -43,8 +43,8 @@ def training_tables(raw: dict, test: list) -> tuple[list[str], dict]:
         for name, r in raw["seeds"][seed].items():
             runs.setdefault(name, []).append(r)
     metrics, ok = {}, {}
-    lines = ["| System | New test, % | Each seed | Shifted wording, % | Valid JSON, % | ARC-Easy, % | Training, min |",
-             "|---|---|---|---|---|---|---|"]
+    lines = ["| System | New test, % | Each seed | Shifted wording, % | Training, min |", "|---|---|---|---|---|"]
+    more = ["| Other measurements | Valid JSON, % | ARC-Easy, % |", "|---|---|---|"]
     for name, rs in runs.items():
         for t in ("plain", "shifted"):
             if t in rs[0]:
@@ -57,17 +57,20 @@ def training_tables(raw: dict, test: list) -> tuple[list[str], dict]:
         times = [r["training"]["seconds"] for r in rs if "training" in r]
         lines.append(
             f"| {name} | {pct(m['plain'])} | {', '.join(f'{v:.1f}' for v in m['per_seed'])} | "
-            f"{pct(m['shifted']) if 'shifted' in m else 'n/a'} | {100 * m['valid_json']:.1f} | "
-            f"{pct(m['arc']) if 'arc' in m else 'n/a'} | {f'{np.mean(times) / 60:.1f}' if times else '-'} |")
-    lines += ["", "| Paired difference, points | New test, 95% | Interval used for the verdict (99.2%) | Verdict | "
-              "Shifted wording, 95% |", "|---|---|---|---|---|"]
+            f"{pct(m['shifted']) if 'shifted' in m else 'n/a'} | {f'{np.mean(times) / 60:.1f}' if times else '-'} |")
+        if "arc" in m:
+            more.append(f"| {name} | {100 * m['valid_json']:.1f} | {pct(m['arc'])} |")
+    lines += ["", "| Paired difference, points | New test, 95% | 99.2% interval | Verdict |", "|---|---|---|---|"]
+    more += ["", "| Paired difference, points | Shifted wording, 95% |", "|---|---|"]
     for a, b in PAIRS:
         d95, strict = (bootstrap(ok[a, "plain"], ok[b, "plain"], level=lv) for lv in (0.95, STRICT))
         shifted = bootstrap(ok[a, "shifted"], ok[b, "shifted"])
         verdict = "clearly better" if strict[1] > 0 else "clearly worse" if strict[2] < 0 else "no clear difference"
         metrics[f"{a} minus {b}"] = {"plain": d95, "strict": strict, "shifted": shifted, "verdict": verdict}
         lines.append(f"| {a} minus {b} | {pct(d95, True)} | [{100 * strict[1]:+.1f}, {100 * strict[2]:+.1f}] | "
-                     f"{verdict} | {pct(shifted, True)} |")
+                     f"{verdict} |")
+        more.append(f"| {a} minus {b} | {pct(shifted, True)} |")
+    lines += ["", *more]
     pairs = {s: [r[f"SFT + DPO, {s} pairs"]["training"]["pairs"] for r in raw["seeds"].values()]
              for s in ("reward", "label")}
     lines += ["", f"Pairs found in 480 incidents, per seed: {pairs['reward']} from the reward, "
